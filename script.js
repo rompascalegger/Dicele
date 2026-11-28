@@ -22,7 +22,7 @@ const wheelResultEl = $("wheel-result");
 const wheelTitleEl = $("wheel-title");
 const pointerEl = $("pointer");
 
-const VERSION = "2.7.1";
+const VERSION = "2.8.0";
 
 // Ten tiers, from boring to legendary: label, player title, end-screen verdict, color
 const TIERS = [
@@ -2410,7 +2410,9 @@ function setButton(mode) {
 
 const hintEl = $("hint");
 function setHint(text) {
-  if (hintEl.textContent === text) return;
+  // Compared with what the game asked for: on screen it may be the German version
+  if (hintEl.dataset.src === text) return;
+  hintEl.dataset.src = text;
   hintEl.textContent = text;
   hintEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
 }
@@ -3640,7 +3642,8 @@ async function showGameOver(final) {
   drawStatGrid(final);
 
   // Type out how this score ranks against 6 million simulated games
-  const text = formatRank(final);
+  // Typed out letter by letter, so it is translated as a whole first
+  const text = tr(formatRank(final));
   const oddsEl = $("go-odds");
   for (let i = 1; i <= text.length; i++) {
     oddsEl.textContent = text.slice(0, i);
@@ -3983,7 +3986,7 @@ $("help-btn").addEventListener("click", () => openModal("help"));
 // The round log lives in its own window so it never squeezes the dice on the table
 $("history-btn").addEventListener("click", () => openModal("history"));
 $("lb-clear").addEventListener("click", () => {
-  if (confirm("Clear this device's leaderboard?")) {
+  if (confirm(tr("Clear this device's leaderboard?"))) {
     saveBoard([]);
     showLeaderboard();
   }

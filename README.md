@@ -20,7 +20,7 @@ A retro pixel dice game in plain HTML, CSS and JavaScript. No build step, no dep
 7. **Street d8:** a round showing 1-2-3-4-5 or 2-3-4-5-6 (more than 8 dice: 1-2-3-4-5-6) brings one ultraviolet d8 for good. It rolls itself: 1 chips &times;2 this round, 2 multiplier &times;2 this round, 3 both, 4 a random die rolls again (a 6 is banked), 5 the d8 rolls again, 6 a temporary die joins, 7 a ghost bad d20 joins, 8 blocks a bad d20. A game ending at BRONZE or worse gets a free clover retry.
 8. **Score = chips &times; multiplier.** Every round pays +10 chips per floor. At the end, end dice d(total sixes) go on the multiplier: 1 from floor 1, 2 from floor 10, one more at floor 25, 50, 100, 150, 200, 250, 300 and 350 (10 at most); end die k counts k times. Every end die can buy one more round: die 1 beats 1/2 of its sides, die 2 beats 2/3, &hellip;, and every visit raises all bars one step. The end screen ranks you against 6 million simulated games.
 
-Buttons: 🏆 leaderboard (this device), ? rules, ⚡ flashy animations (off by default), ♪ sound, ⏩ insta-autoroll.
+Buttons: 🏆 leaderboard (this device), ? rules, ⚡ flashy animations (off by default), SLOW / STFU texts, DE / EN language, ♪ sound, ⏩ insta-autoroll.
 
 ## Balance
 
@@ -33,6 +33,7 @@ Every game ends, but there is no wall: the danger stops growing at floor 125, so
 | `index.html` | Page structure |
 | `style.css` | Pixel casino look and all animations |
 | `script.js` | Game rules, sound (Web Audio), effects |
+| `i18n.js` | English and German: the DE / EN button and every German text (texts without a German version stay English) |
 | `tools/simulate.py` | Monte Carlo of the rules: every rule number in one `RULES` table, compares rule changes with the live game |
 | `tools/baseline.json` | What players play right now: the live rules and their measured odds |
 | `tools/sim_results.json` | Source of the tiers, percentiles and end-screen curve in `script.js` |

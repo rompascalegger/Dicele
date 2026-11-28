@@ -1923,3 +1923,7 @@ body { touch-action: manipulation; }
 /* Very bad luck: the four-leaf clover retry */
 .clover-btn { background: linear-gradient(180deg, #3bf08a, #129a4a); border-color: #0b5e2c; color: #062a14; animation: clover-wiggle 1.2s ease-in-out infinite; }
 @keyframes clover-wiggle { 50% { transform: rotate(-1.5deg) scale(1.04); } }
+
+/* EN / DE: blocks written in one language show only in that language */
+html[lang="de"] [data-lang="en"],
+html:not([lang="de"]) [data-lang="de"] { display: none; }

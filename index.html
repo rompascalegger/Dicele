@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2.7.1">
+  <link rel="stylesheet" href="style.css?v=2.8.0">
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
@@ -31,6 +31,7 @@
     <button id="flashy" class="panel icon-btn flashy-btn" type="button" aria-label="Toggle flashy animations" title="Flashy animations (screen flashes &amp; strobing)">&#9889;</button>
     <button id="slow-text" class="panel icon-btn text-btn" type="button" aria-pressed="false" aria-label="Slow text: messages stay twice as long" title="Slow text: messages stay twice as long">SLOW</button>
     <button id="stfu" class="panel icon-btn text-btn" type="button" aria-pressed="false" aria-label="STFU: hide all messages and the elevator" title="STFU: no messages, hints or elevator">STFU</button>
+    <button id="lang" class="panel icon-btn text-btn" type="button" aria-label="Language: English / Deutsch">DE</button>
     <button id="mute" class="panel icon-btn mute" type="button" aria-label="Toggle sound">&#9834;</button>
   </div>
 
@@ -107,7 +108,7 @@
     <div class="panel modal-box help-box">
       <button class="modal-close" type="button" aria-label="Close">&#10005;</button>
       <h2>HOW TO PLAY</h2>
-      <ol class="help-steps">
+      <ol class="help-steps" data-lang="en">
         <li><b>Wheel of Wealth.</b> Tap STOP. The number it lands on is your multiplier. A 100 spins again and adds up.</li>
         <li><b>Roll your dice.</b> Tap each die itself to roll it. You start with 5 red dice. Every die is a fair d6: at least a 1 in 6 chance of a 6, however many dice are on the table (bonuses only add to that).</li>
         <li><b>Sixes climb.</b> Every 6 = one floor up and another round. No 6 at all = game over (unless a rescue below saves you).</li>
@@ -129,6 +130,29 @@
         <li><b>Score</b> = chips &times; multiplier. At the end you roll the END DICE, each a d(total sixes): one from floor 1, two from floor 10, then one more at floor 25, 50, 100, 150, 200, 250, 300 and 350 (10 at most). End die 2 counts &times;2 on the multiplier, die 3 &times;3 and so on. <b>Every end die can buy one more round:</b> die 1 has to beat 1/2 of its sides (rounded up: 7+ on a d12), die 2 beats 2/3, die 3 beats 3/4, &hellip; One hit is enough. Each time you're back at the end dice, every bar is one step higher.</li>
         <li><b>One game every 8 hours.</b> High scores go on this device's leaderboard (&#127942;).</li>
         <li><b>SLOW</b> keeps every message on screen twice as long before it fades (and the old elevator gets even moodier). <b>STFU</b> hides all messages, hints and the elevator ride.</li>
+      </ol>
+      <ol class="help-steps" data-lang="de" lang="de">
+        <li><b>Glücksrad.</b> Tippe auf STOPP. Die Zahl, auf der es landet, ist dein Multiplikator. Eine 100 dreht nochmal und zählt dazu.</li>
+        <li><b>Würfeln.</b> Tippe jeden Würfel selbst an, um ihn zu werfen. Du startest mit 5 roten Würfeln. Jeder ist ein fairer d6: mindestens 1 zu 6 Chance auf eine 6, egal wie viele Würfel auf dem Tisch liegen (Boni legen nur etwas drauf).</li>
+        <li><b>Sechsen steigen.</b> Jede 6 = eine Etage höher und noch eine Runde. Gar keine 6 = Spiel vorbei (außer eine der Rettungen unten hilft dir).</li>
+        <li><b>YAZZY:</b> die meisten deiner Würfel zeigen dieselbe Zahl: 5 von 5, 5 von 6 &hellip; 5 von 10, dann 6 von 11, 7 von 12 und so weiter. Bis 4 Würfel müssen es alle sein; mit 3 Würfeln oder weniger gibt es kein Yazzy. Einer fehlt? Der Ausreißer bekommt eine Zeitlupen-Chance (1/6 + Glücksrad-Bonus). <b>Jedes Yazzy zählt auch als 6</b>: eine Etage mehr, und du spielst weiter.</li>
+        <li><b>Was ein Yazzy freischaltet:</b> <b>1er</b> jede 1 einmal neu werfen &middot; <b>2er</b> jede 2 einmal mit dem grünen Würfel neu werfen (1, 3, 4, 5, 6: keine 2, er zählt wie jeder andere Würfel) &middot; <b>3er</b> das Opfer am Ende &middot; <b>4er</b> das d4-Regal: jede gewürfelte 4 legt einen kleinen d4 dazu, für immer, und das Regal würfelt jede Runde Chips. Ein Yazzy, das schon freigeschaltet ist, zahlt 100 &times; seine Zahl in Chips.</li>
+        <li><b>Yazzy aus 5ern = SILBER-JACKPOT:</b> dein Multiplikator verdoppelt sich. <b>Yazzy aus 6ern = GOLD-JACKPOT:</b> ein goldener d10 bleibt für immer auf deinem Tisch und zählt seinen Wurf jede Runde zum Multiplikator (noch einer: +10 Multiplikator).</li>
+        <li><b>Perfektes Yazzy</b> (alle Würfel gleich): ein roter Würfel mehr, sofort geworfen.</li>
+        <li><b>Silberne 5er:</b> mindestens 40 % deiner Würfel zeigen eine 5 (2 von 5, 3 von 6, 4 von 10)? Du bekommst einen SILBER-NEUWURF: 2 Neuwürfe diese Runde, also 3 Würfe, um ein Yazzy zu jagen. Tippe die Würfel an, die du behalten willst, und wirf den Rest neu. Deine 6er musst du nicht halten: eine neu geworfene 6 zählt trotzdem als Etage.</li>
+        <li><b>Letzte Chance:</b> keine 6? Der letzte Würfel wird in Zeitlupe neu geworfen: faire 1/6 (16,7 %) plus dein Glücksrad-Bonus von (100 &minus; Rad) &divide; 10 %. Rad 1 = 26,6 %, Rad 99 = 16,8 %, Rad 100+ = 16,7 %.</li>
+        <li><b>3er, sobald freigeschaltet</b>, sind der letzte Ausweg: immer noch keine 6? Opfere ALLE deine 3er (für immer zerstört), um alle anderen Würfel neu zu werfen. Neue 3er kann man wieder opfern.</li>
+        <li><b>Handwürfler:</b> wirf jeden Würfel selbst (Sofort-Autowurf in diesem Spiel nie an), und das Haus belohnt dich: dein letzter Würfel jeder Runde ist der goldene CLUTCH-TIPP und hat mehr Glück, deine letzte Chance auch, und einmal pro Spiel wird eine verlorene Runde nochmal gespielt.</li>
+        <li><b>Alle 5 Etagen</b> schenkt dir der Aufzug einen roten Würfel mehr.</li>
+        <li><b>Casino-Manager:</b> er legt bei Etage 10 und 25 einen bösen d20 auf deinen Tisch, dann alle 15 Etagen noch einen (40, 55, 70, &hellip;), höchstens 8. Sie würfeln selbst und <b>gehen nie wieder</b>. Eine <b>1</b> zerstört einen roten Würfel für immer, ab Etage 50 eine 1 oder 2. Deine Yazzy-Boni gehören dir für immer: niemand nimmt sie dir weg. <b>Keine roten Würfel mehr = Spiel vorbei.</b></li>
+        <li><b>Der Casino-CEO</b> kommt bei Etage 75 und nochmal bei 125 und lässt jedes Mal einen bösen <b>d100</b> für immer auf deinem Tisch. Er würfelt selbst; eine <b>1</b> zerstört ein Fünftel deiner roten Würfel (aufgerundet). Der gute d20 kann ihn nicht aufhalten.</li>
+        <li><b>Der Präsident</b> ruft bei Etage 500 an: „Hier spricht der Präsident, dieses Spiel muss enden, sofort!“ Sein <b>&#9762; ATOM-d500</b> würfelt jede Runde, und eine <b>1 beendet das Spiel</b>. Er verliert eine Seite für jede Etage, die du steigst, und gewinnt eine für jeden roten Würfel, den du verlierst.</li>
+        <li><b>Straßen-d8:</b> eine Runde mit 1-2-3-4-5 oder 2-3-4-5-6 (mit mehr als 8 roten Würfeln: 1-2-3-4-5-6) bringt einen ultravioletten <b>d8</b> für immer auf deinen Tisch (höchstens einen). Er würfelt jede Runde selbst: <b>1</b> Chips &times;2 diese Runde, <b>2</b> Multiplikator &times;2 diese Runde, <b>3</b> beides, <b>4</b> ein zufälliger roter Würfel rollt nochmal (eine 6 darauf ist gesichert), <b>5</b> der d8 rollt nochmal, <b>6</b> ein durchsichtiger Bonuswürfel spielt diese Runde mit, <b>7</b> ein böser Geister-d20 spielt diese Runde mit, <b>8</b> blockt einen bösen d20. Der goldene d10 würfelt auch selbst.</li>
+        <li><b>So ein Pech:</b> ein Spiel, das bei BRONZE oder schlechter endet, bekommt das &#127808; Kleeblatt: nochmal spielen aufs Haus, ohne dein nächstes Spiel zu verbrauchen.</li>
+        <li><b>Chips</b> jede Runde: die Augensumme deiner roten Würfel, ein Rundenbonus (+10 pro Runde nach der ersten), der Etagenlohn (+10 für jede Etage, auf der du bist), Kombis (Drilling +30, Vierling +80, Fünfling +200, sechs oder mehr +500 und mehr, eine Straße 1&ndash;6 +100, sechs oder mehr 6er in einer Runde +666), das d4-Regal, zufällige Casino-Ereignisse und die fallenden Würfel, die du antippst: ein roter zahlt seine Augenzahl &times;10 in Chips, ein seltener goldener zählt seine Augenzahl zum Multiplikator.</li>
+        <li><b>Punkte</b> = Chips &times; Multiplikator. Am Ende wirfst du die ENDWÜRFEL, jeder ein d(Sechsen insgesamt): einer ab Etage 1, zwei ab Etage 10, dann einer mehr bei Etage 25, 50, 100, 150, 200, 250, 300 und 350 (höchstens 10). Endwürfel 2 zählt &times;2 zum Multiplikator, Würfel 3 &times;3 und so weiter. <b>Jeder Endwürfel kann noch eine Runde kaufen:</b> Würfel 1 muss 1/2 seiner Seiten schaffen (aufgerundet: 7+ auf einem d12), Würfel 2 schafft 2/3, Würfel 3 schafft 3/4, &hellip; Ein Treffer reicht. Jedes Mal, wenn du wieder bei den Endwürfeln bist, liegt jede Hürde eine Stufe höher.</li>
+        <li><b>Ein Spiel alle 8 Stunden.</b> Highscores kommen in die Bestenliste dieses Geräts (&#127942;).</li>
+        <li><b>SLOW</b> lässt jede Meldung doppelt so lange stehen (und der alte Aufzug wird noch launischer). <b>STFU</b> blendet alle Meldungen, Tipps und die Aufzugsfahrt aus.</li>
       </ol>
       <h3>HOW THE TABLE GROWS</h3>
       <table class="lb-table prog-table"><tbody id="prog-rows"></tbody></table>
@@ -198,6 +222,7 @@
   <div id="toast" class="toast" aria-hidden="true">SIX!</div>
   <canvas id="fx" class="fx"></canvas>
 
-  <script src="script.js?v=2.7.1"></script>
+  <script src="i18n.js?v=2.8.0"></script>
+  <script src="script.js?v=2.8.0"></script>
 </body>
 </html>
